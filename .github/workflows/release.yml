@@ -1,6 +1,7 @@
 name: release
 
-# 打 tag（例如 v4.4.5）就自动构建并挂到 Release 上，省得手动上传 jar。
+# 打 tag（例如 v4.4.5）就自动构建并把 jar 挂到 Release 上。
+# 注意：Release 可能已经先手动建过，所以发布步骤必须是幂等的——存在就上传/覆盖，不存在才创建。
 on:
   push:
     tags: [ 'v*' ]
@@ -37,7 +38,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            build/libs/*.jar \
-            --title "${GITHUB_REF_NAME}" \
-            --generate-notes
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+
+          cat > release-notes.md <<'EOF'
+          ## 下载 / Install
+
+          把 `blockfinder-*.jar` 放进 `.minecraft/mods/`。需要 **Minecraft 1.20.1 + Forge 47.x**。
+
+          可选依赖 **Curios**：没装时饰品相关界面会自动隐藏，其余功能不受影响。
+
+          ## 使用提示 / Disclaimer
+
+          本模组是**纯客户端**的，不向服务端注册任何内容。但**是否允许使用由服务器规则决定**：
+          PvP、竞技和部分生存服会把方块/实体高亮、透视类辅助视为作弊。进入服务器前请先确认规则；
+          由此产生的封禁、踢出、物品损失等后果由使用者自行承担。
+
+          详见 [README 里的免责声明](https://github.com/luyuminipaogenjiu/blockfinder#免责声明)。
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG already exists — uploading assets with --clobber"
+            gh release upload "$TAG" build/libs/*.jar --clobber
+            gh release edit "$TAG" --notes-file release-notes.md
+          else
+            echo "creating release $TAG"
+            gh release create "$TAG" build/libs/*.jar \
+              --title "$TAG" \
+              --notes-file release-notes.md
+          fi
