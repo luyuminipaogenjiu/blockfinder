@@ -1,0 +1,26 @@
+# 默认按文本处理，换行由各规则决定
+* text=auto
+
+# Gradle wrapper 在 Linux 上必须能用；CRLF 会让 ./gradlew 直接报 bad interpreter
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+
+*.sh text eol=lf
+*.java text eol=lf
+*.gradle text eol=lf
+*.properties text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+*.png binary
+*.jar binary
+
+# Disable autocrlf on generated files, they always generate with LF
+# Add any extra files or paths here to make git stop saying they
+# are changed when only line endings change.
+src/generated/**/.cache/cache text eol=lf
+src/generated/**/*.json text eol=lf

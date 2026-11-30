@@ -1,0 +1,14 @@
+{
+  "attributes": [
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "flat": 2.0,
+      "note": "示例：某个模组的隐藏攻击加成"
+    },
+    {
+      "attribute": "minecraft:generic.max_health",
+      "flat": 4.0,
+      "note": "示例：永久生命修正"
+    }
+  ]
+}
