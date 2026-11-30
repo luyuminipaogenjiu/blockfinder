@@ -32,7 +32,7 @@ Minecraft **1.20.1 / Forge 47.x** 的纯客户端模组：维护一份「要找�
 | `src/main/resources/assets/blockfinder/` | 语言文件与离线拼音表 |
 | `PORTING.md` | 换 MC 版本 / 换加载器时逐项要改的东西 |
 | `tools/sync-lang.py` | 从源码里的 `Tr.get()` 字面量重建中英语言文件 |
-| `examples/` | 配置样例（星图修正文件等） |
+| `examples/` | 配置样例（饰品属性修正等） |
 | `.github/workflows/build.yml` | CI：JDK 17 构建并上传 jar |
 
 ---
