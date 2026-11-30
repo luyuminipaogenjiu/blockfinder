@@ -2,12 +2,14 @@ modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
 clientSideOnly=true
+issueTrackerURL="https://github.com/luyuminipaogenjiu/blockfinder/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
+displayURL="https://github.com/luyuminipaogenjiu/blockfinder"
 logoFile="logo.png"
 description='''${mod_description}'''
 

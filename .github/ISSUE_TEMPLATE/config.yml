@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用说明 / 常见问题
+    url: https://github.com/luyuminipaogenjiu/blockfinder#readme
+    about: 先看 README 的功能说明、输入语法和「已知限制」，很多问题那里已经写了
+  - name: 下载 / 版本发布
+    url: https://github.com/luyuminipaogenjiu/blockfinder/releases
+    about: 只从 Releases 下载 jar，不要用仓库里的源码自己打包（除非你要改代码）

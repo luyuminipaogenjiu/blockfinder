@@ -1,5 +1,11 @@
 # Block Finder（方块搜索器）· v4.4.4
 
+[![build](https://github.com/luyuminipaogenjiu/blockfinder/actions/workflows/build.yml/badge.svg)](https://github.com/luyuminipaogenjiu/blockfinder/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/luyuminipaogenjiu/blockfinder?label=release)](https://github.com/luyuminipaogenjiu/blockfinder/releases)
+[![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62b47a.svg)]()
+[![Forge](https://img.shields.io/badge/Forge-47.x-f0932d.svg)]()
+
 Minecraft **1.20.1 / Forge 47.x** 的纯客户端模组：维护一份「要找什么」的列表（方块 + 生物），
 在周围已加载区域里扫描并把目标高亮出来，带编号、名称、距离和导航提示，用来规划挖矿/清怪路线。
 

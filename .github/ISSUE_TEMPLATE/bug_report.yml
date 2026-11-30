@@ -1,0 +1,73 @@
+name: Bug report / 问题反馈
+description: 崩溃、卡顿、功能不正确、界面错位等
+labels: [ bug ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量把下面的信息填全，猜问题会浪费双方时间。
+
+  - type: input
+    id: mc-forge
+    attributes:
+      label: Minecraft / Forge 版本
+      placeholder: "例如 1.20.1 / 47.4.28"
+    validations:
+      required: true
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: Block Finder 版本
+      placeholder: "例如 4.4.4（看 mods 列表或 jar 文件名）"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: side
+    attributes:
+      label: 运行环境
+      options:
+        - 单人存档
+        - 服务器（多人）
+        - 整合包（单人）
+        - 整合包（服务器）
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 具体现象 + 你期望的结果。能复现的话写清楚操作步骤。
+      placeholder: |
+        1. 按 H 打开主菜单
+        2. 进入方块搜索，输入 diamond_ore
+        3. 结果列表为空，但附近确实有钻石矿
+        预期：应该列出 3 个结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志
+      description: |
+        `logs/latest.log`（或 `crash-reports/` 里的文件）。可以拖进来，也可以只贴相关片段的链接。
+        没有日志时至少说明「有没有崩溃」。
+      render: text
+
+  - type: textarea
+    id: mods
+    attributes:
+      label: 其他模组
+      description: 出问题的整合包大概装了多少模组？有没有装 Curios？有没有性能类模组（Embeddium/Sodium/ModernFix 等）？
+      placeholder: "例如：ATM10 精简版约 180 个模组，装了 Curios 和 Embeddium"
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查
+      options:
+        - label: 我已经确认这是 Block Finder 的问题（去掉它就不出现）
+        - label: 我贴的是完整日志，不是只有一行报错
